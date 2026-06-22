@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, ExternalLink, ArrowUpRight } from "lucide-react";
+import { Mail, ExternalLink, ArrowUpRight, Download } from "lucide-react";
 
 function GithubIcon({ size = 18 }: { size?: number }) {
   return (
@@ -204,6 +204,24 @@ export default function Home() {
             }}
           >
             Get in touch
+          </a>
+          <a
+            href="/Juan-Diego-Valverde-CV.pdf"
+            download
+            style={{
+              border: "1px solid var(--border)",
+              color: "var(--muted)",
+              padding: "12px 24px",
+              borderRadius: 8,
+              textDecoration: "none",
+              fontWeight: 500,
+              fontSize: 15,
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 6,
+            }}
+          >
+            <Download size={15} /> CV
           </a>
         </div>
       </section>
