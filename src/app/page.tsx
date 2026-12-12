@@ -18,50 +18,93 @@ function LinkedinIcon({ size = 18 }: { size?: number }) {
   );
 }
 
-const PROJECTS = [
+type Project = {
+  name: string;
+  period: string;
+  description: string;
+  stack: string[];
+  github: string | null;
+  live: string | null;
+  status: string;
+};
+
+const PROJECTS: Project[] = [
   {
     name: "Kutio",
+    period: "Jun 2026 – Present",
     description:
-      "B2B SaaS platform for Colombian barbershops — appointment scheduling, client management, reports, and billing.",
-    stack: ["Next.js", "Supabase", "PostgreSQL", "Tailwind"],
-    github: "https://github.com/JDiego978/kutio",
+      "A client writes to the barbershop on WhatsApp and a bot books the appointment, while the owner follows the chats live. It's my own product and I'm building it to sell.",
+    stack: ["Next.js", "TypeScript", "Supabase"],
+    github: null,
+    live: null,
+    status: "In development",
+  },
+  {
+    name: "Office messaging app",
+    period: "Jul 2026 – Present",
+    description:
+      "An office chat I built from scratch. People send files and voice notes, run polls, jump on a video call or take over a coworker's screen when something breaks. There's no central server, the computers talk to each other over the local network, and there's an Android app too. It isn't on sale yet. That's the plan, though.",
+    stack: ["Electron", "Node.js", "Android"],
+    github: null,
     live: null,
     status: "In development",
   },
   {
     name: "InvertIA",
+    period: "May – Jun 2026",
     description:
-      "AI-powered investment analyzer with 3 independent agents (Risk, Return, Regime) that debate and reach consensus using real-time market data.",
+      "Three AI agents look at the same stock and don't always agree. One watches risk, another cares about return, and the third reads what the wider market is doing. They argue it out and hand you one recommendation, with the disagreements in plain sight. Data comes from Yahoo Finance, Finnhub and FRED. FinBERT reads the news.",
     stack: ["Next.js", "Python", "FastAPI", "Claude API", "FinBERT"],
     github: "https://github.com/JDiego978/invertia",
     live: null,
-    status: "Live",
+    status: "Side project",
   },
   {
     name: "LabControl",
+    period: "2024 – 2026",
     description:
-      "Multi-tenant SaaS for managing chemical reagents, lab equipment, and student requests in school chemistry labs.",
-    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
+      "It started as school research a classmate and I presented at RedColsi 2024, about what a lab inventory system actually needs. Now it's a web app. It tracks inventory and expiry dates, handles requests from teachers and students and exports reports. Each school only sees its own data.",
+    stack: ["Next.js", "TypeScript", "Supabase"],
     github: "https://github.com/JDiego978/LabControl",
-    live: null,
+    live: "https://labcontrol-two.vercel.app",
     status: "Live",
+  },
+  {
+    name: "Conectados",
+    period: "Apr 2026",
+    description:
+      "A desktop app I built for a company in the hardware sector. Someone types an order in, it looks up the client and the products, and the order lands straight in Total, the ERP they already use.",
+    stack: ["Java", "JavaFX"],
+    github: null,
+    live: null,
+    status: "Client work",
+  },
+  {
+    name: "Auto parts store",
+    period: "Jul 2026",
+    description: "An online store on Odoo for a client that sells car parts. Freelance.",
+    stack: ["Odoo"],
+    github: null,
+    live: null,
+    status: "Client work",
   },
 ];
 
 const STACK = {
   "Languages": ["Java", "Python", "TypeScript", "JavaScript", "Scala"],
-  "Frontend & Backend": ["Next.js", "React", "Tailwind CSS", "Supabase", "PostgreSQL", "FastAPI"],
-  "Infrastructure & Tools": ["Docker", "Linux", "Git", "MikroTik", "WireGuard VPN", "Prometheus", "Grafana", "Vercel"],
+  "Frontend & Backend": ["Next.js", "React", "Tailwind CSS", "Spring Boot", "FastAPI", "Supabase", "PostgreSQL", "Electron"],
+  "Automation & Tools": ["n8n", "Odoo", "Claude API", "Docker", "Linux", "Git", "Vercel"],
 };
 
 const EXPERIENCE = [
   {
     role: "Software Developer & IT Support",
     company: "Ferrotornillos La Bandera",
-    period: "Jun 2025 – Present",
+    period: "Dec 2025 – Present",
     bullets: [
-      "Built a Java app that automated core business processes (quotes, orders, documents)",
-      "Deployed MikroTik firewall + WireGuard VPN + Prometheus/Grafana monitoring on Windows Server 2012",
+      "It began as a Java desktop app. Today it's a web dashboard with 22 modules that about 20 people use every day, and somewhere between 100 and 200 sales invoices go through it daily.",
+      "It covers orders, deliveries, the warehouse, quotes, invoices, collections, attendance and bank reconciliation. It's connected to the ERP and Odoo, and n8n moves the orders along.",
+      "I also made the office chat we use, the AI agents people talk to from Odoo, WhatsApp, Instagram or Facebook, and the company's Odoo website.",
     ],
   },
   {
@@ -78,8 +121,8 @@ const EXPERIENCE = [
     company: "Colegio Americano de Cali",
     period: "2024",
     bullets: [
-      "Researched lab management software gaps in Colombian schools",
-      "Presented findings at RedColsi 2024 — national academic conference",
+      "A classmate and I asked what an inventory system for a school chemistry lab would actually need, using our own school's lab as the case study.",
+      "We presented it at RedColsi 2024, a national academic conference. I later turned it into LabControl.",
     ],
   },
 ];
@@ -157,9 +200,9 @@ export default function Home() {
             color: "var(--text)",
           }}
         >
-          I build products that
+          I build custom software,
           <br />
-          <span style={{ color: "var(--accent)" }}>solve real problems.</span>
+          <span style={{ color: "var(--accent)" }}>automations and AI agents.</span>
         </h1>
         <p
           style={{
@@ -170,8 +213,9 @@ export default function Home() {
             marginBottom: 40,
           }}
         >
-          Fullstack developer focused on SaaS. Not just academic projects —
-          real clients, real deployments, real infrastructure.
+          Some businesses don&apos;t fit the software you can buy off the shelf. I build theirs.
+          Most of my work so far has been at Ferrotornillos La Bandera, a hardware distributor,
+          where about 20 people run their day on a dashboard I made.
         </p>
         <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
           <a
@@ -230,7 +274,7 @@ export default function Home() {
       <section id="projects" style={{ maxWidth: 900, margin: "0 auto", padding: "80px 24px" }}>
         <h2 style={{ fontSize: 28, fontWeight: 700, marginBottom: 8, color: "var(--text)" }}>Projects</h2>
         <p style={{ color: "var(--muted)", marginBottom: 40, fontSize: 15 }}>
-          Things I built — each one solving a specific real-world problem.
+          Things I&apos;ve built for work, for clients and for myself.
         </p>
         <div style={{ display: "grid", gap: 16 }}>
           {PROJECTS.map((p) => (
@@ -267,6 +311,7 @@ export default function Home() {
                   >
                     {p.status}
                   </span>
+                  <span style={{ fontSize: 13, color: "var(--muted)" }}>{p.period}</span>
                 </div>
                 <div style={{ display: "flex", gap: 8 }}>
                   {p.github && (
@@ -433,7 +478,8 @@ export default function Home() {
             Let&apos;s work together
           </h2>
           <p style={{ color: "var(--muted)", fontSize: 16, marginBottom: 36, maxWidth: 400, margin: "0 auto 36px" }}>
-            Open to remote roles, freelance projects, and interesting collaborations.
+            Open to part-time remote work and freelance projects. If something at your company still
+            gets done by hand, write to me.
           </p>
           <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
             <a

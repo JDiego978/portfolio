@@ -7,10 +7,10 @@ const inter = Inter({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Juan Diego Valverde — Software Developer",
   description:
-    "Software developer from Cali, Colombia. Building SaaS products with Next.js, Python, Java. Open to remote opportunities.",
+    "I build custom software, automations and AI agents for businesses. Systems Engineering student at Universidad Icesi in Cali, Colombia. Open to part-time remote work.",
   openGraph: {
     title: "Juan Diego Valverde — Software Developer",
-    description: "Building real products that solve real problems.",
+    description: "Custom software, automations and AI agents for businesses.",
     url: "https://juandiegovalverde.vercel.app",
     type: "website",
   },
