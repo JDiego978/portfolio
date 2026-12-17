@@ -100,7 +100,7 @@ const EXPERIENCE = [
   {
     role: "Software Developer & IT Support",
     company: "Ferrotornillos La Bandera",
-    period: "Dec 2025 – Present",
+    period: "Jun 2025 – Present",
     bullets: [
       "It began as a Java desktop app. Today it's a web dashboard with 22 modules that about 20 people use every day, and somewhere between 100 and 200 sales invoices go through it daily.",
       "It covers orders, deliveries, the warehouse, quotes, invoices, collections, attendance and bank reconciliation. It's connected to the ERP and Odoo, and n8n moves the orders along.",
