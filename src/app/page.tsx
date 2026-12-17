@@ -53,8 +53,8 @@ const PROJECTS: Project[] = [
     name: "InvertIA",
     period: "May – Jun 2026",
     description:
-      "Three AI agents look at the same stock and don't always agree. One watches risk, another cares about return, and the third reads what the wider market is doing. They argue it out and hand you one recommendation, with the disagreements in plain sight. Data comes from Yahoo Finance, Finnhub and FRED. FinBERT reads the news.",
-    stack: ["Next.js", "Python", "FastAPI", "Claude API", "FinBERT"],
+      "You pick a few stocks and it writes you a reading of them: risk, return and what the wider market is doing. A Python service pulls data from Yahoo Finance, Finnhub and FRED and computes the indicators, FinBERT scores the news, and a language model writes the analysis. It's in beta.",
+    stack: ["Next.js", "Python", "FastAPI", "Llama on Groq", "FinBERT"],
     github: "https://github.com/JDiego978/invertia",
     live: null,
     status: "Side project",
@@ -92,8 +92,8 @@ const PROJECTS: Project[] = [
 
 const STACK = {
   "Languages": ["Java", "Python", "TypeScript", "JavaScript", "Scala"],
-  "Frontend & Backend": ["Next.js", "React", "Tailwind CSS", "Spring Boot", "FastAPI", "Supabase", "PostgreSQL", "Electron"],
-  "Automation & Tools": ["n8n", "Odoo", "Claude API", "Docker", "Linux", "Git", "Vercel"],
+  "Frontend & Backend": ["Next.js", "React", "Tailwind CSS", "FastAPI", "Supabase", "PostgreSQL", "Electron"],
+  "Automation & Tools": ["n8n", "Odoo", "Claude Code", "Gemini API", "Docker", "Linux", "Git", "Vercel"],
 };
 
 const EXPERIENCE = [
